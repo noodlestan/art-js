@@ -47,6 +47,8 @@
 
 **PackageFile:** `package.json`
 
-**Dependencies:**
+**Dependency Set:**
+
+- Dependency Set: Vitest
 
 **License:** License: Noodlestan 2026 MIT

@@ -45,9 +45,8 @@
 
 **PackageFile:** `package.json`
 
-**Dependencies:**
+**Dependency Set:**
 
-- Dev:
-  - Package Dependency Set: Solid Lib Development
+- Dependency Set: Vitest
 
 **License:** License: Noodlestan 2026 MIT
