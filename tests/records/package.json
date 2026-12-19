@@ -49,9 +49,9 @@
   },
   "dependencies": {
     "@art-js/records": "*",
-    "@art-lib/fs-records": "0.0.3",
-    "@art-md/codec": "0.0.5",
-    "@art-md/primitives": "0.0.7"
+    "@art-lib/fs-records": "0.0.5",
+    "@art-md/codec": "0.0.7",
+    "@art-md/primitives": "0.0.9"
   },
   "devDependencies": {
     "vitest": "5.0.5"
