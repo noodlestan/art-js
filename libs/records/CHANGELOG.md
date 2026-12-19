@@ -10,6 +10,7 @@
 ### Changed
 
 - **Reserved Names:** the six new handle members join the reserved set (fifteen names); labels resolving to them abort extraction (fourteen reachable collision labels); the `0.2.0` name-addressed surface is unchanged.
+- **Dependency pins** — depends on `@art-md/primitives@0.0.9` and `@art-md/constructs@0.0.9`; dev-depends on `@art-md/codec@0.0.7`.
 
 ## 0.2.0
 

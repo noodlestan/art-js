@@ -1,6 +1,6 @@
 {
   "name": "@art-js/records",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Record identity, discovery, extraction, update and serialisation for Markdown documents.",
   "keywords": [
     "library",
@@ -48,14 +48,14 @@
     "test:unit": "vitest run --dir src",
     "test:integration": "vitest run --dir tests",
     "test:watch": "vitest",
-    "ci": "npm run lint && npm run build && npm run test:ci"
+    "ci": "npm run build && npm run lint && npm run test:ci"
   },
   "dependencies": {
-    "@art-md/constructs": "0.0.7",
-    "@art-md/primitives": "0.0.7"
+    "@art-md/constructs": "0.0.9",
+    "@art-md/primitives": "0.0.9"
   },
   "devDependencies": {
-    "@art-md/codec": "0.0.5",
+    "@art-md/codec": "0.0.7",
     "vitest": "5.0.5"
   }
 }
