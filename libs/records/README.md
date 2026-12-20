@@ -60,6 +60,8 @@ This library is packaged for use in bundlers such as Vite and Astro. The main en
 - **$** `npm run ci` — Run CI pipeline
 - **$** `npm run test` — Run tests
 
-## Copyright (c) 2026 [Noodlestan](https://noodlestan.org/).
+## License
 
-Published under a [MIT license](https://noodlestan.mit-license.org/).
+Copyright (c) 2026 [Noodlestan](https://noodlestan.org/).
+
+Published under an [MIT license](https://noodlestan.mit-license.org/).
