@@ -18,7 +18,7 @@
 
 ### Supporting artefacts
 
-- **Planning:** `$ART_WORKS/cli/work/_roadmap/6-plan/milestone-mvp-art-records/milestone.md` (`DRAFT`); parent `$ART_WORKS/cli/work/_roadmap/3-now/milestone-art-work-cli-one/milestone.md`.
+- **Planning:** `checkouts/artificials/plan/art-works/cli/workspace/_roadmap/6-plan/milestone-mvp-art-records/milestone.md` (`DRAFT`); parent `checkouts/artificials/plan/art-works/cli/workspace/_roadmap/3-now/milestone-art-work-cli-one/milestone.md`.
 - **Code:** discovery `$ART_WORKS/cli/work/src/private/scan/scanCheckoutState.ts` + `.../store/scanAllCheckoutsStates.ts`; reads/writes `$ART_WORKS/cli/work/src/private/resources/*/`; store hydration `$ART_WORKS/cli/work/src/private/store/`.
 - **Tests:** co-located `*.test.ts` beside each module; suite `$ART_WORKS/cli/work/test/`.
 
