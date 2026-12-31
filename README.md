@@ -28,6 +28,7 @@ Libraries and tools for working with [Art MD](https://github.com/noodlestan/art-
 - **$** `npm run turbo test` — Run tests in all packages.
 - **$** `npm run turbo lint` — Lint all packages (Prettier + ESLint).
 - **$** `npm run ci` — Run all CI scripts in all packages.
+- **$** `npm run peer:check` — Enforce Noodlestan Commons conventions.
 
 ## License
 
