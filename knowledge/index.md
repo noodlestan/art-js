@@ -6,6 +6,12 @@
 | ------------------------------ | -------------------------------------------- |
 | [components.md](components.md) | Components, relationships, and package links |
 
+## Feedback
+
+| Document                                                       | Description                                                                                 |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| [feedback/consumer-feedback.md](feedback/consumer-feedback.md) | Verbatim incoming feedback from architects consuming `@art-md/*` and `@art-js/*` libraries. |
+
 ## Decision Records
 
 | Record                                       | Purpose                                |
