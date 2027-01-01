@@ -1,0 +1,41 @@
+# Records - Helper Decisions
+
+**Purpose:** Decisions about the consumer helper suite in `@art-js/records` — pure conversions between returned markdown and typed values, and back — arising from the consolidated feedback in `$PROJECT/knowledge/feedback/consumer-feedback.md`. The normative contract is in [`../design/helpers.md`](../design/helpers.md).
+
+## Decision: Standalone helpers; the records core is frozen
+
+**Status:** Adopted
+
+**Decision:** The helper suite ships as standalone exported pure functions from `@art-js/records`, following the `getObscuredFields`/`renameObscuredField` precedent. No new `ArtRecord` handle members are added, so the reserved-name set is unchanged by this work (it currently reserves fifteen names in `constants.ts`, including the five `…ByLabel` twins scheduled for removal by `plan-obscured-field-repair`, which returns it to the ten pinned in `fields.md` — an independent change). No existing accessor changes behaviour: the default accessor and `getFieldMarkdown` keep returning authored markdown, backticks included; `getFieldText` keeps its lossy text semantics; `getFieldValue` keeps returning the construct clone; automatic form, the string-write route through `codec.parse`, and the proxy setter's `string | number | boolean | Construct[]` inputs stay as specified in `fields.md`. Helpers read through `getFieldMarkdown` (or the proxy accessor's markdown) and write through `setFieldMarkdown`/the proxy setter; they never touch `__section` and never depend on the `…ByLabel` accessors.
+
+## Decision: Markdown-string route, scoped to record-shaped values
+
+**Status:** Adopted
+
+**Decision:** The primary (and in v1 only) input route is the markdown `string` the facade already returns. The constructs route (`getFieldValue()` → `Construct[]`) is rejected for v1: both consumers measured it as one opaque `list` construct with the same item strings and no key:value semantics, and text accessors lose the whole-value vs mid-text backtick distinction the scalar reader exists to preserve. The routes are not interchangeable and must not be assumed equivalent. Revisit trigger: a proven key:value case table where the constructs route demonstrably beats string parsing for a specific helper. Scope consequence: helpers are specified for **record-shaped field values** — single field markdown as returned by `getFieldMarkdown` for scalar, heading, and list fields as authored in records — not arbitrary CommonMark documents. Anything outside the pinned grammars in `design/helpers.md` is `invalid`, never a guessed conversion; no helper claims to be a general markdown parser.
+
+## Decision: Additive packaging in `@art-js/records`; one normative home
+
+**Status:** Adopted
+
+**Decision:** The suite ships inside the existing `@art-js/records` package both consumers already pin, as a new module of standalone exports, released additively as `0.3.0` on the current `0.2.x` line with existing behaviour explicitly unchanged. A sibling helper package is a fallback only if pure-string helpers gain uses independent of records; splitting now would tax both consumers with a second pin and version-skew risk for no present benefit. The single normative home for helper names and contracts is [`../design/helpers.md`](../design/helpers.md) (the `fields.md` precedent: the design doc is the spec of record, plans derive from it); there is no separate spec artifact to drift from it. New behaviour lands with fixture-driven tests in the records suite; the existing suite and fixtures pass unmodified.
+
+## Decision: Tagged outcomes and per-item collection
+
+**Status:** Proposed — pending the prototype spike that opens the implementation plan
+
+**Decision:** Readers do not collapse failure modes into `undefined`. Scalar-style readers return a tagged outcome — `missing` (input `undefined`), `empty` (input present but empty), `invalid` (present, unconvertible, carrying the raw input), `ok` (value) — so missing, empty, and invalid are distinguishable in one call, with no second presence read. Sentinel-null is a distinct composed outcome (`ok` with value `null` from the sentinel reader), never conflated with missing. List readers return `missing` / `empty` / `ok` (all items) / `partial` (per-item outcomes with index and raw text for every item, valid items retained) / `invalid` (whole value in a shape v1 does not model — nested lists, continuations, non-item lines — reported, never flattened or silently dropped). Reads never throw for unconvertible values; invalid always carries the raw value so consumers can keep it (e.g. as a string) for findings. Writers return `undefined` for unrepresentable values instead of throwing or emitting broken markdown. This decision is proposed, not adopted, until the plan's opening spike demonstrates it on one Commons-shaped and one CLI-shaped adapter against the deletion metric in `design/helpers.md`; if the spike fails, this ADR is revised before implementation iterations proceed.
+
+## Decision: Vocabularies and consumer policy stay consumer-owned
+
+**Status:** Adopted
+
+**Decision:** The suite provides mechanisms, consumers provide words and policy. Consumer-owned: sentinel vocabularies (the mechanism is an exact-match set plus `\-` unescape, ordered in the design doc; Commons' `—`/`-`/`none` with `None.` untouched is a domain rule, not a library default), boolean spellings beyond the `true`/`false` default, whether `toNumber` is applied to a field at all (version-like scalars such as `0.1.0` must stay strings unless the consumer chooses the number reader), missing-list mapping (`undefined` vs `[]`), invalid-item disposition (skip vs collect as findings), invalid-boolean disposition, diagnostics formats, enum sets, required-field and item-shape rules, kind taxonomies, and the per-field choice between the text route (`getFieldText`, stays available unchanged) and the markdown-route helpers. Library-owned defaults are deliberately narrow: boolean `true`/`false` (case-insensitive), and the finite-decimal number grammar. Baking any consumer's policy into a helper default is prohibited by this decision.
+
+## Decision: Typed records layer deferred; helpers are its phase 0
+
+**Status:** Adopted
+
+**Context:** A typed-records analysis and its critique (T-1…T-9) exist in consolidated form in `consumer-feedback.md` §9. Its open decisions (package home under the Art Modules milestone, TypeScript structure DSL vs the `.art` type language, label/write-spelling contract, lifecycle under `replaceRecordSection`, enum and `undefined`-setter semantics) cannot be settled before the helper contract exists.
+
+**Decision:** The typed layer is deferred until the helper suite ships. The seam to preserve is "structure in, typed view out": the future engine applies a consumer-supplied `Structure` instance over the public `ArtRecord` surface and the pure helpers, and never discovers structures from the filesystem or module scope itself (that is the modules layer's decision, and discovery is Art Lib scope). Nothing in the helper contract may pre-empt the typed decisions: helpers stay record-agnostic pure functions, with no structure, kind, or vocabulary knowledge.

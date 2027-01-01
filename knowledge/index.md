@@ -8,9 +8,9 @@
 
 ## Feedback
 
-| Document                                                       | Description                                                                                 |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [feedback/consumer-feedback.md](feedback/consumer-feedback.md) | Verbatim incoming feedback from architects consuming `@art-md/*` and `@art-js/*` libraries. |
+| Document                                                       | Description                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [feedback/consumer-feedback.md](feedback/consumer-feedback.md) | Reconsolidated consumer feedback: adoption baseline, evidence oracles and their limits, requested capabilities, consumer semantics and policy divergences, proposals and critiques, architects' replies, non-helper routing, and the deferred typed-records layer. Evidence layer only — decisions in `libs/records/knowledge/adr/helpers.art`, normative contract in `libs/records/knowledge/design/helpers.md`. |
 
 ## Decision Records
 
